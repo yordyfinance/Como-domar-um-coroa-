@@ -1,0 +1,604 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Como Domar um Coroa — A Jornada</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Cinzel+Decorative:wght@700;900&family=EB+Garamond:ital,wght@0,400;0,500;1,500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --void:#0A0806;
+    --void2:#120E0A;
+    --graphite:#2E2B27;
+    --bronze:#8C5A2B;
+    --gold:#D9A544;
+    --gold-bright:#F4D793;
+    --ember:#C97A3E;
+    --parchment:#EDE3CE;
+    --dim:#9C8F76;
+    --line:rgba(217,165,68,0.28);
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;overflow-x:hidden;}
+  body{
+    background:
+      radial-gradient(900px 500px at 20% -10%, rgba(201,122,62,0.10), transparent 60%),
+      radial-gradient(1000px 600px at 85% 105%, rgba(217,165,68,0.08), transparent 55%),
+      linear-gradient(180deg, var(--void2), var(--void));
+    color:var(--parchment);
+    font-family:'EB Garamond', serif;
+    min-height:100vh;
+    position:relative;
+  }
+  ::selection{background:var(--gold);color:#0A0806;}
+
+  /* ---------- ambient fx layer ---------- */
+  #fxLayer{position:fixed;inset:0;pointer-events:none;z-index:1;overflow:hidden;}
+  .ray{
+    position:absolute;top:-20%;left:50%;width:220%;height:140%;
+    background:conic-gradient(from 0deg, transparent 0deg, rgba(217,165,68,0.05) 8deg, transparent 20deg, transparent 340deg, rgba(217,165,68,0.04) 352deg, transparent 360deg);
+    transform:translateX(-50%);
+    animation:rayspin 90s linear infinite;
+    mix-blend-mode:screen;
+  }
+  @keyframes rayspin{from{transform:translateX(-50%) rotate(0deg);}to{transform:translateX(-50%) rotate(360deg);}}
+  .smoke{
+    position:absolute;width:520px;height:520px;border-radius:50%;
+    background:radial-gradient(circle, rgba(140,90,43,0.16), transparent 70%);
+    filter:blur(40px);
+    animation:drift 26s ease-in-out infinite alternate;
+  }
+  .smoke.s1{top:5%;left:-10%;}
+  .smoke.s2{bottom:0%;right:-15%;animation-duration:34s;}
+  @keyframes drift{from{transform:translate(0,0);}to{transform:translate(60px,-40px);}}
+  .particle{
+    position:absolute;bottom:-10px;border-radius:50%;
+    background:var(--gold-bright);
+    box-shadow:0 0 6px 1px rgba(244,215,147,0.7);
+    animation:rise linear infinite;
+  }
+  @keyframes rise{
+    0%{transform:translateY(0) translateX(0);opacity:0;}
+    10%{opacity:0.9;}
+    90%{opacity:0.5;}
+    100%{transform:translateY(-110vh) translateX(var(--drift,20px));opacity:0;}
+  }
+
+  /* ---------- top chrome ---------- */
+  .topchrome{
+    position:fixed;top:0;left:0;right:0;z-index:50;
+    background:linear-gradient(180deg, rgba(10,8,6,0.96), rgba(10,8,6,0.75) 70%, transparent);
+    padding:16px 20px 26px;
+  }
+  .progress-track{height:2px;background:rgba(217,165,68,0.15);border-radius:2px;overflow:hidden;margin-bottom:14px;}
+  .progress-thumb{height:100%;width:0%;background:linear-gradient(90deg,var(--bronze),var(--gold),var(--gold-bright));transition:width .5s ease;box-shadow:0 0 8px rgba(217,165,68,0.6);}
+  .chrome-row{display:flex;align-items:center;justify-content:space-between;max-width:900px;margin:0 auto;}
+  .brandmark{display:flex;align-items:center;gap:9px;font-family:'Cinzel',serif;font-size:11px;letter-spacing:0.22em;color:var(--gold);text-transform:uppercase;}
+  .brandmark .seal{width:20px;height:20px;border-radius:50%;border:1px solid var(--gold);display:flex;align-items:center;justify-content:center;font-size:10px;color:var(--gold-bright);}
+  .chapter-indicator{font-family:'Cinzel',serif;font-size:11px;letter-spacing:0.18em;color:var(--dim);text-transform:uppercase;}
+  .chapter-indicator b{color:var(--gold-bright);font-weight:600;}
+
+  /* ---------- shell ---------- */
+  .book{max-width:900px;margin:0 auto;padding:104px 22px 130px;position:relative;z-index:2;}
+  .page{display:none;animation:reveal .6s ease;}
+  .page.active{display:block;}
+  @keyframes reveal{from{opacity:0;transform:translateY(10px);}to{opacity:1;transform:translateY(0);}}
+
+  /* ---------- ornamental frame ---------- */
+  .ornate{position:relative;border:1px solid var(--line);border-radius:4px;padding:2px;}
+  .ornate .corner{position:absolute;width:26px;height:26px;opacity:0.9;}
+  .ornate .corner svg{width:100%;height:100%;}
+  .ornate .corner.tl{top:-1px;left:-1px;}
+  .ornate .corner.tr{top:-1px;right:-1px;transform:scaleX(-1);}
+  .ornate .corner.bl{bottom:-1px;left:-1px;transform:scaleY(-1);}
+  .ornate .corner.br{bottom:-1px;right:-1px;transform:scale(-1,-1);}
+  .ornate-inner{border:1px solid rgba(217,165,68,0.14);border-radius:2px;padding:38px 30px;background:linear-gradient(180deg, rgba(217,165,68,0.03), rgba(0,0,0,0.1));}
+
+  .chapter-eyebrow{font-family:'Cinzel',serif;font-size:12px;letter-spacing:0.3em;color:var(--bronze);text-transform:uppercase;margin-bottom:10px;display:flex;align-items:center;gap:10px;}
+  .chapter-eyebrow .num{color:var(--gold-bright);font-size:13px;}
+  h1.hero-title{
+    font-family:'Cinzel Decorative', serif;
+    font-weight:700;
+    font-size:clamp(32px,6vw,54px);
+    line-height:1.08;margin:0 0 16px;
+    background:linear-gradient(135deg,#7A5220 0%, #D9A544 28%, #F8E6B0 48%, #C97A3E 65%, #8C5A2B 100%);
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+    text-shadow:0 2px 24px rgba(217,165,68,0.15);
+    letter-spacing:0.01em;
+  }
+  h2.page-title{
+    font-family:'Cinzel', serif;font-weight:600;
+    font-size:clamp(24px,4vw,34px);color:var(--gold-bright);margin:0 0 8px;
+    text-shadow:0 0 18px rgba(217,165,68,0.18);
+  }
+  .subtitle{font-family:'EB Garamond',serif;font-style:italic;font-size:19px;color:var(--dim);margin:0 0 30px;}
+  p{line-height:1.8;color:#DCD2BC;font-size:16px;}
+  .divider{position:relative;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent);opacity:0.5;margin:34px 0;}
+  .divider::before{content:"❦";position:absolute;left:50%;top:50%;transform:translate(-50%,-52%);background:var(--void);color:var(--gold);padding:0 12px;font-size:14px;}
+
+  /* ---------- cover ---------- */
+  .cover{position:relative;text-align:center;padding:64px 28px 40px;}
+  .cover .sigil{width:96px;height:96px;margin:0 auto 26px;border-radius:50%;border:1px solid var(--gold);position:relative;
+    display:flex;align-items:center;justify-content:center;
+    background:radial-gradient(circle at 45% 35%, rgba(217,165,68,0.22), transparent 70%);
+    box-shadow:0 0 40px rgba(217,165,68,0.15);}
+  .cover .sigil::before{content:"";position:absolute;inset:8px;border:1px solid rgba(217,165,68,0.4);border-radius:50%;}
+  .cover .sigil span{font-family:'Cinzel Decorative',serif;color:var(--gold-bright);font-size:28px;}
+  .cover .kicker{font-family:'Cinzel',serif;font-size:12px;letter-spacing:0.4em;color:var(--gold);text-transform:uppercase;margin-bottom:22px;}
+  .cover .cover-sub{font-family:'EB Garamond',serif;font-style:italic;font-size:20px;color:#D6C9A8;max-width:500px;margin:0 auto 36px;}
+  .cover .fine{margin-top:44px;font-family:'Jost',sans-serif;font-size:11px;letter-spacing:0.1em;color:var(--dim);border-top:1px solid var(--line);padding-top:18px;}
+
+  /* ---------- buttons ---------- */
+  .btn{
+    appearance:none;border:1px solid var(--gold);
+    background:linear-gradient(180deg, rgba(217,165,68,0.16), rgba(217,165,68,0.02));
+    color:var(--gold-bright);font-family:'Cinzel',serif;font-size:12.5px;letter-spacing:0.12em;text-transform:uppercase;
+    padding:14px 28px;border-radius:3px;cursor:pointer;transition:all .25s ease;
+  }
+  .btn:hover{background:var(--gold);color:#0A0806;box-shadow:0 10px 28px rgba(217,165,68,0.28);}
+  .btn:focus-visible{outline:2px solid var(--gold-bright);outline-offset:3px;}
+  .btn.ghost{background:transparent;color:var(--dim);border-color:var(--graphite);}
+  .btn.ghost:hover{color:var(--gold-bright);border-color:var(--gold);background:rgba(217,165,68,0.06);}
+  .btn.small{padding:9px 16px;font-size:11px;}
+  .btn:disabled{opacity:0.35;cursor:not-allowed;box-shadow:none;background:transparent;}
+
+  /* ---------- toc ---------- */
+  .toc{margin-top:8px;display:grid;gap:10px;}
+  .toc-item{display:flex;align-items:center;gap:16px;padding:16px 20px;border-radius:3px;background:rgba(217,165,68,0.02);border:1px solid var(--line);cursor:pointer;transition:all .2s ease;}
+  .toc-item:hover{background:rgba(217,165,68,0.08);border-color:var(--gold);transform:translateX(4px);}
+  .toc-num{font-family:'Cinzel',serif;color:var(--gold);font-size:13px;min-width:34px;letter-spacing:0.05em;}
+  .toc-label{flex:1;font-family:'Jost',sans-serif;font-weight:400;font-size:14.5px;color:var(--parchment);}
+  .toc-arrow{color:var(--bronze);font-size:16px;}
+
+  /* ---------- cards ---------- */
+  .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin:24px 0;}
+  @media(max-width:620px){.grid{grid-template-columns:1fr;}}
+  .card{background:linear-gradient(180deg, rgba(217,165,68,0.04), rgba(0,0,0,0.15));border:1px solid var(--line);border-radius:6px;padding:22px;transition:all .25s ease;}
+  .card:hover{border-color:var(--gold);transform:translateY(-3px);box-shadow:0 14px 30px rgba(0,0,0,0.35);}
+  .card .ic{width:36px;height:36px;border-radius:50%;border:1px solid var(--gold);display:flex;align-items:center;justify-content:center;color:var(--gold-bright);font-family:'Cinzel',serif;font-size:14px;margin-bottom:14px;}
+  .card h3{font-family:'Cinzel',serif;font-weight:600;font-size:16px;margin:0 0 8px;color:var(--gold-bright);}
+  .card p{font-size:14px;margin:0;color:var(--dim);}
+
+  /* ---------- checklist ---------- */
+  .checklist{display:grid;gap:10px;margin:22px 0;}
+  .check-item{display:flex;align-items:center;gap:14px;padding:15px 18px;border-radius:4px;border:1px solid var(--line);background:rgba(217,165,68,0.02);cursor:pointer;user-select:none;transition:all .2s ease;}
+  .check-item:hover{border-color:var(--bronze);}
+  .check-item.done{border-color:var(--gold);background:rgba(217,165,68,0.09);}
+  .check-box{width:20px;height:20px;border-radius:3px;border:1px solid var(--gold);flex-shrink:0;display:flex;align-items:center;justify-content:center;color:transparent;font-size:13px;transition:all .2s ease;}
+  .check-item.done .check-box{background:var(--gold);color:#0A0806;}
+  .check-item span.label{font-family:'Jost',sans-serif;font-size:14.5px;color:#E7DCC2;}
+  .check-item.done span.label{color:var(--gold-bright);}
+  .progress-wrap{margin:26px 0 10px;}
+  .mini-bar{height:6px;border-radius:99px;background:var(--graphite);overflow:hidden;}
+  .mini-fill{height:100%;width:0%;background:linear-gradient(90deg,var(--bronze),var(--gold));transition:width .4s ease;}
+  .mini-label{font-family:'Jost',sans-serif;font-size:12px;color:var(--dim);margin-top:8px;letter-spacing:0.04em;}
+
+  /* ---------- quiz ---------- */
+  .quiz-q{border:1px solid var(--line);border-radius:6px;padding:24px;margin-bottom:16px;background:rgba(217,165,68,0.02);}
+  .quiz-q .qtext{font-family:'EB Garamond',serif;font-size:19px;font-style:italic;color:var(--gold-bright);margin:0 0 16px;}
+  .qopts{display:grid;gap:10px;}
+  .qopt{padding:13px 16px;border:1px solid var(--graphite);border-radius:4px;cursor:pointer;font-family:'Jost',sans-serif;font-size:14px;color:#DCD2BC;transition:all .2s ease;}
+  .qopt:hover{border-color:var(--bronze);}
+  .qopt.selected{border-color:var(--gold);background:rgba(217,165,68,0.12);color:var(--gold-bright);}
+  .quiz-result{display:none;text-align:center;padding:36px 24px;border-radius:8px;border:1px solid var(--gold);background:radial-gradient(ellipse at 50% 0%, rgba(217,165,68,0.16), transparent 70%);margin-top:10px;}
+  .quiz-result.show{display:block;animation:reveal .5s ease;}
+  .quiz-result .profile{font-family:'Cinzel Decorative',serif;font-size:23px;color:var(--gold-bright);margin:8px 0 12px;}
+
+  /* ---------- flags ---------- */
+  .flag-list{display:grid;gap:12px;margin:22px 0;}
+  .flag{display:flex;gap:14px;padding:17px;border-radius:4px;border-left:2px solid var(--bronze);background:rgba(217,165,68,0.02);}
+  .flag b{color:var(--gold-bright);font-weight:600;font-family:'Cinzel',serif;font-size:14px;}
+  .flag p{margin:5px 0 0;}
+
+  /* ---------- messages ---------- */
+  .msg-compare{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:20px 0;}
+  @media(max-width:620px){.msg-compare{grid-template-columns:1fr;}}
+  .msg-col h4{font-family:'Cinzel',serif;font-size:12.5px;letter-spacing:0.08em;text-transform:uppercase;margin:0 0 12px;}
+  .msg-col.good h4{color:var(--gold-bright);}
+  .msg-col.bad h4{color:var(--dim);opacity:0.8;}
+  .bubble{padding:13px 16px;border-radius:6px;font-family:'Jost',sans-serif;font-size:13.5px;margin-bottom:10px;line-height:1.55;border:1px solid var(--line);}
+  .msg-col.good .bubble{background:rgba(217,165,68,0.08);border-color:var(--bronze);color:#F0E3C4;}
+  .msg-col.bad .bubble{background:rgba(255,255,255,0.02);color:var(--dim);}
+
+  /* ---------- timeline ---------- */
+  .timeline{position:relative;margin:28px 0 10px;padding-left:28px;}
+  .timeline::before{content:"";position:absolute;left:6px;top:4px;bottom:4px;width:1px;background:linear-gradient(180deg,var(--gold),transparent);}
+  .tl-item{position:relative;padding-bottom:26px;}
+  .tl-item::before{content:"";position:absolute;left:-28px;top:2px;width:12px;height:12px;border-radius:50%;background:var(--void);border:2px solid var(--gold);box-shadow:0 0 8px rgba(217,165,68,0.4);}
+  .tl-item h4{font-family:'Cinzel',serif;font-weight:600;font-size:14.5px;color:var(--gold-bright);margin:0 0 4px;}
+  .tl-item p{margin:0;font-size:14px;}
+
+  /* ---------- nav footer ---------- */
+  .navbar{position:fixed;left:0;right:0;bottom:0;display:flex;justify-content:center;padding:16px 16px 22px;background:linear-gradient(0deg, rgba(10,8,6,0.98) 60%, transparent);z-index:50;}
+  .navbar-inner{display:flex;align-items:center;gap:10px;background:rgba(18,14,10,0.92);border:1px solid var(--line);padding:8px;border-radius:6px;backdrop-filter:blur(10px);box-shadow:0 20px 50px rgba(0,0,0,0.55);max-width:100%;}
+  .nav-dots{display:flex;gap:5px;padding:0 6px;}
+  .dot{width:6px;height:6px;border-radius:50%;background:var(--graphite);transition:all .2s ease;}
+  .dot.active{background:var(--gold);width:18px;border-radius:3px;}
+
+  .conclusion-box{position:relative;text-align:center;padding:54px 30px;}
+  .conclusion-box p.big{font-family:'EB Garamond',serif;font-style:italic;font-size:22px;color:#F0E3C4;max-width:560px;margin:0 auto 32px;line-height:1.65;}
+</style>
+</head>
+<body>
+
+<div id="fxLayer">
+  <div class="ray"></div>
+  <div class="smoke s1"></div>
+  <div class="smoke s2"></div>
+</div>
+
+<div class="topchrome">
+  <div class="progress-track"><div class="progress-thumb" id="progFill"></div></div>
+  <div class="chrome-row">
+    <div class="brandmark"><span class="seal">✦</span> A Jornada Dourada</div>
+    <div class="chapter-indicator">Capítulo <b id="chNow">I</b> de <b>X</b></div>
+  </div>
+</div>
+
+<div class="book">
+
+  <!-- PAGE 0 — COVER -->
+  <section class="page active" data-page="0">
+    <div class="cover">
+      <div class="kicker">Uma Jornada · Edição Colecionável</div>
+      <div class="sigil"><span>❦</span></div>
+      <h1 class="hero-title">Como Domar<br>um Coroa</h1>
+      <p class="cover-sub">Um guia moderno sobre comunicação, conexão e conquista com homens maduros — trilhado com estratégia, respeito e evolução pessoal.</p>
+      <button class="btn" id="startBtn">Iniciar a Jornada →</button>
+      <div class="fine">Conteúdo destinado exclusivamente a adultos · Relacionamentos saudáveis e consentidos</div>
+    </div>
+
+    <div class="divider"></div>
+    <h2 class="page-title" style="font-size:19px;">Mapa da Jornada</h2>
+    <div class="toc" id="tocList"></div>
+  </section>
+
+  <!-- CH 1 -->
+  <section class="page" data-page="1">
+    <div class="chapter-eyebrow"><span class="num">I</span> · Capítulo Um</div>
+    <h2 class="page-title">A Jornada Começa</h2>
+    <p class="subtitle">Toda conquista verdadeira nasce de intenção clara.</p>
+    <p>Antes de qualquer estratégia, é preciso entender o propósito da jornada: não se trata de "domar" ninguém, mas de aprender a se conectar com autenticidade, respeito e presença. Este guia é uma bússola — não um mapa de atalhos, mas um caminho construído com honestidade, comunicação e amadurecimento pessoal.</p>
+    <div class="ornate">
+      <div class="corner tl"><svg viewBox="0 0 26 26"><path d="M2 24 L2 8 Q2 2 8 2 L24 2" stroke="#D9A544" stroke-width="1" fill="none"/></svg></div>
+      <div class="corner tr"><svg viewBox="0 0 26 26"><path d="M2 24 L2 8 Q2 2 8 2 L24 2" stroke="#D9A544" stroke-width="1" fill="none"/></svg></div>
+      <div class="corner bl"><svg viewBox="0 0 26 26"><path d="M2 24 L2 8 Q2 2 8 2 L24 2" stroke="#D9A544" stroke-width="1" fill="none"/></svg></div>
+      <div class="corner br"><svg viewBox="0 0 26 26"><path d="M2 24 L2 8 Q2 2 8 2 L24 2" stroke="#D9A544" stroke-width="1" fill="none"/></svg></div>
+      <div class="ornate-inner">
+        <p style="margin:0;">Cada capítulo adiante representa uma etapa: conhecer, comunicar, conectar, superar obstáculos e, enfim, colher os frutos de uma relação construída com verdade. Vire a página quando estiver pronta(o) para seguir em frente.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CH 2 -->
+  <section class="page" data-page="2">
+    <div class="chapter-eyebrow"><span class="num">II</span> · Capítulo Dois</div>
+    <h2 class="page-title">Conhecendo o Perfil</h2>
+    <p class="subtitle">Entendendo características, sem estereótipos.</p>
+    <p>Homens maduros carregam décadas de experiências que moldam a forma como se relacionam. Isso não os torna um "tipo único" — cada um é um universo particular. Conhecer padrões gerais ajuda, mas a individualidade sempre vem primeiro.</p>
+
+    <div class="grid">
+      <div class="card"><div class="ic">◆</div><h3>Perfil</h3><p>Costuma ter rotina definida, independência e clareza sobre o que busca em uma relação.</p></div>
+      <div class="card"><div class="ic">◆</div><h3>Personalidade</h3><p>Tende a valorizar estabilidade emocional — mas isso varia, nem todos são "calmos" ou "seguros".</p></div>
+      <div class="card"><div class="ic">◆</div><h3>Preferências</h3><p>Costuma priorizar conversas com profundidade e presença genuína, mais que aparência isolada.</p></div>
+      <div class="card"><div class="ic">◆</div><h3>Individualidade</h3><p>Idade não define personalidade. Histórico de vida e experiências pesam muito mais.</p></div>
+    </div>
+
+    <div class="flag-list">
+      <div class="flag"><b>Mito</b><p>"Homem mais velho sempre tem estabilidade financeira e emocional." Nem sempre — varia caso a caso.</p></div>
+      <div class="flag"><b>Verdade</b><p>Em geral, já passou por relações que o ensinaram o que funciona e o que não funciona para ele.</p></div>
+    </div>
+  </section>
+
+  <!-- CH 3 -->
+  <section class="page" data-page="3">
+    <div class="chapter-eyebrow"><span class="num">III</span> · Capítulo Três</div>
+    <h2 class="page-title">A Primeira Impressão</h2>
+    <p class="subtitle">Autenticidade é o charme que não se esgota.</p>
+    <p>Chamar atenção de forma saudável não é sobre performance — é deixar transparecer quem você realmente é, com confiança e presença de espírito.</p>
+
+    <div class="grid">
+      <div class="card"><div class="ic">✦</div><h3>Postura</h3><p>Presença tranquila, contato visual e opiniões próprias comunicam segurança sem esforço.</p></div>
+      <div class="card"><div class="ic">✦</div><h3>Comunicação</h3><p>Escuta ativa e perguntas genuínas valem mais do que qualquer frase de efeito.</p></div>
+      <div class="card"><div class="ic">✦</div><h3>Aparência</h3><p>Cuidado pessoal que reflita seu próprio estilo — não um padrão imposto por fora.</p></div>
+      <div class="card"><div class="ic">✦</div><h3>Autenticidade</h3><p>Pontualidade, educação e um sorriso natural pesam mais do que se imagina.</p></div>
+    </div>
+
+    <h3 style="font-family:'Cinzel',serif;font-weight:600;color:var(--gold-bright);margin-top:30px;">Ritual de Autenticidade</h3>
+    <div class="checklist" data-group="c1">
+      <div class="check-item"><div class="check-box">✓</div><span class="label">Estou sendo eu mesma(o), não uma versão editada</span></div>
+      <div class="check-item"><div class="check-box">✓</div><span class="label">Demonstro interesse real, não calculado</span></div>
+      <div class="check-item"><div class="check-box">✓</div><span class="label">Minha confiança vem de mim, não da aprovação alheia</span></div>
+    </div>
+  </section>
+
+  <!-- CH 4 -->
+  <section class="page" data-page="4">
+    <div class="chapter-eyebrow"><span class="num">IV</span> · Capítulo Quatro</div>
+    <h2 class="page-title">Construindo Conexão</h2>
+    <p class="subtitle">Os pilares que sustentam qualquer aliança verdadeira.</p>
+
+    <div class="grid">
+      <div class="card"><div class="ic">1</div><h3>Respeito</h3><p>Base de qualquer conexão duradoura — sem ele, nada mais se sustenta.</p></div>
+      <div class="card"><div class="ic">2</div><h3>Boa conversa</h3><p>Trocas que estimulam e constroem — não apenas preenchem o silêncio.</p></div>
+      <div class="card"><div class="ic">3</div><h3>Confiança</h3><p>Segurança em si mesma(o) transmite estabilidade e atrai por naturalidade.</p></div>
+      <div class="card"><div class="ic">4</div><h3>Maturidade</h3><p>Saber lidar com frustrações e conflitos com equilíbrio, sem dramatizar.</p></div>
+      <div class="card"><div class="ic">5</div><h3>Interesse genuíno</h3><p>Curiosidade real pela história do outro, sem agenda oculta.</p></div>
+      <div class="card"><div class="ic">6</div><h3>Reciprocidade</h3><p>Uma aliança só se fortalece quando os dois lados investem igualmente.</p></div>
+    </div>
+  </section>
+
+  <!-- CH 5 -->
+  <section class="page" data-page="5">
+    <div class="chapter-eyebrow"><span class="num">V</span> · Capítulo Cinco</div>
+    <h2 class="page-title">Obstáculos</h2>
+    <p class="subtitle">Reconhecer as sombras do caminho para não tropeçar nelas.</p>
+    <p>Nenhuma jornada é livre de obstáculos, mas alguns comportamentos minam a confiança de forma silenciosa e constante.</p>
+
+    <div class="flag-list">
+      <div class="flag"><b>Mentiras</b><p>Mesmo pequenas, corroem a confiança de forma acumulativa e difícil de reverter.</p></div>
+      <div class="flag"><b>Falta de respeito</b><p>Ironias ou desconsideração pelos limites do outro afastam rapidamente.</p></div>
+      <div class="flag"><b>Ciúmes excessivos</b><p>Controle disfarçado de cuidado é sinal de alerta, em qualquer direção da relação.</p></div>
+      <div class="flag"><b>Joguinhos</b><p>Criar competição artificial ou demorar de propósito desgasta a conexão real.</p></div>
+      <div class="flag"><b>Falta de diálogo</b><p>Evitar conversas difíceis só adia problemas — e os torna maiores.</p></div>
+      <div class="flag"><b>Desinteresse</b><p>Presença física sem presença de atenção comunica desvalorização.</p></div>
+    </div>
+  </section>
+
+  <!-- CH 6 -->
+  <section class="page" data-page="6">
+    <div class="chapter-eyebrow"><span class="num">VI</span> · Capítulo Seis</div>
+    <h2 class="page-title">Conversas</h2>
+    <p class="subtitle">As palavras certas abrem os portões certos.</p>
+
+    <div class="msg-compare">
+      <div class="msg-col good">
+        <h4>✓ Recomendado</h4>
+        <div class="bubble">"Vi que você também curte trilhas — qual foi a mais desafiadora que você já fez?"</div>
+        <div class="bubble">"Adorei sua foto na exposição. Você costuma ir a museus com frequência?"</div>
+        <div class="bubble">"Oi! Gostei do seu perfil. Como foi seu dia?"</div>
+      </div>
+      <div class="msg-col bad">
+        <h4>✕ Evitar</h4>
+        <div class="bubble">Elogios apenas físicos como abertura — reduzem a pessoa à aparência.</div>
+        <div class="bubble">Mensagens genéricas copiadas e coladas, sem referência ao perfil.</div>
+        <div class="bubble">Perguntas invasivas sobre dinheiro ou status logo de início.</div>
+      </div>
+    </div>
+    <p style="margin-top:8px;font-size:13.5px;color:var(--dim);">Por quê: aberturas específicas mostram atenção genuína e convidam a uma resposta real — não apenas um "obrigado".</p>
+  </section>
+
+  <!-- CH 7 -->
+  <section class="page" data-page="7">
+    <div class="chapter-eyebrow"><span class="num">VII</span> · Capítulo Sete</div>
+    <h2 class="page-title">O Primeiro Encontro</h2>
+    <p class="subtitle">Planejamento e etiqueta para o grande momento.</p>
+
+    <div class="timeline">
+      <div class="tl-item"><h4>Antes de sair</h4><p>Escolha um look com o qual se sinta confortável e confiante — autenticidade acima de tendência.</p></div>
+      <div class="tl-item"><h4>Combine local público</h4><p>Prefira locais movimentados e conhecidos, especialmente em primeiros encontros.</p></div>
+      <div class="tl-item"><h4>Avise alguém de confiança</h4><p>Compartilhe local e horário com um amigo ou familiar por segurança.</p></div>
+      <div class="tl-item"><h4>Durante a conversa</h4><p>Equilibre falar e ouvir; perguntas abertas geram trocas mais ricas.</p></div>
+      <div class="tl-item"><h4>Pontualidade e educação</h4><p>Pequenos gestos de consideração comunicam respeito antes das palavras.</p></div>
+    </div>
+
+    <h3 style="font-family:'Cinzel',serif;font-weight:600;color:var(--gold-bright);margin-top:22px;">Checklist do Encontro</h3>
+    <div class="checklist" data-group="c2">
+      <div class="check-item"><div class="check-box">✓</div><span class="label">Roupa: escolhida com conforto e autenticidade</span></div>
+      <div class="check-item"><div class="check-box">✓</div><span class="label">Conversa: perguntas abertas preparadas</span></div>
+      <div class="check-item"><div class="check-box">✓</div><span class="label">Segurança: local público e alguém avisado</span></div>
+    </div>
+  </section>
+
+  <!-- CH 8 -->
+  <section class="page" data-page="8">
+    <div class="chapter-eyebrow"><span class="num">VIII</span> · Capítulo Oito</div>
+    <h2 class="page-title">Quiz Interativo</h2>
+    <p class="subtitle">Revele seu estilo de comunicação. Apenas para entretenimento.</p>
+
+    <div id="quizArea"></div>
+    <div class="quiz-result" id="quizResult">
+      <div class="chapter-eyebrow" style="justify-content:center;"><span class="num">✦</span> Seu resultado</div>
+      <div class="profile" id="quizProfile">—</div>
+      <p id="quizDesc"></p>
+      <button class="btn small ghost" id="retryQuizBtn">Refazer Quiz</button>
+    </div>
+  </section>
+
+  <!-- CH 9 -->
+  <section class="page" data-page="9">
+    <div class="chapter-eyebrow"><span class="num">IX</span> · Capítulo Nove</div>
+    <h2 class="page-title">Checklist Final</h2>
+    <p class="subtitle">Antes de cada encontro, revise com você mesma(o).</p>
+
+    <div class="progress-wrap">
+      <div class="mini-bar"><div class="mini-fill" id="finalFill"></div></div>
+      <div class="mini-label" id="finalLabel">0 de 5 concluídos</div>
+    </div>
+
+    <div class="checklist" data-group="final">
+      <div class="check-item"><div class="check-box">✓</div><span class="label">Demonstrei respeito</span></div>
+      <div class="check-item"><div class="check-box">✓</div><span class="label">Fui autêntico(a)</span></div>
+      <div class="check-item"><div class="check-box">✓</div><span class="label">Mantive uma boa conversa</span></div>
+      <div class="check-item"><div class="check-box">✓</div><span class="label">Respeitei os limites da outra pessoa</span></div>
+      <div class="check-item"><div class="check-box">✓</div><span class="label">Agi com confiança</span></div>
+    </div>
+  </section>
+
+  <!-- CH 10 -->
+  <section class="page" data-page="10">
+    <div class="chapter-eyebrow"><span class="num">X</span> · Capítulo Dez</div>
+    <h2 class="page-title">Conclusão</h2>
+    <p class="subtitle">A jornada termina onde a vida real começa.</p>
+
+    <div class="conclusion-box">
+      <div class="sigil" style="margin:0 auto 24px;"><span>❦</span></div>
+      <p class="big">No fim, nenhuma técnica substitui o essencial: respeito, honestidade e uma boa conversa. Conexões verdadeiras nascem de duas pessoas que escolhem, todos os dias, se tratar com consideração e verdade.</p>
+      <button class="btn" id="conclusionIndexBtn">Voltar ao Mapa</button>
+    </div>
+  </section>
+
+</div>
+
+<div class="navbar">
+  <div class="navbar-inner">
+    <button class="btn small ghost" id="prevBtn">← Anterior</button>
+    <div class="nav-dots" id="navDots"></div>
+    <button class="btn small ghost" id="indexBtn">Mapa</button>
+    <button class="btn small" id="nextBtn">Próxima →</button>
+  </div>
+</div>
+
+<script>
+  const TOTAL = 10; // pages 0..10 (cover + 10 chapters)
+  const titles = [
+    "A Capa & O Mapa","A Jornada Começa","Conhecendo o Perfil","A Primeira Impressão",
+    "Construindo Conexão","Obstáculos","Conversas","O Primeiro Encontro",
+    "Quiz Interativo","Checklist Final","Conclusão"
+  ];
+  const romans = ["","I","II","III","IV","V","VI","VII","VIII","IX","X"];
+  let current = 0;
+
+  function buildTOC(){
+    const toc = document.getElementById('tocList');
+    toc.innerHTML = '';
+    titles.forEach((t,i)=>{
+      const el = document.createElement('div');
+      el.className = 'toc-item';
+      el.innerHTML = `<span class="toc-num">${i===0?'—':romans[i]}</span><span class="toc-label">${t}</span><span class="toc-arrow">→</span>`;
+      el.addEventListener('click', ()=>goPage(i));
+      toc.appendChild(el);
+    });
+  }
+  function buildDots(){
+    const wrap = document.getElementById('navDots');
+    wrap.innerHTML = '';
+    for(let i=0;i<=TOTAL;i++){
+      const d = document.createElement('div');
+      d.className = 'dot' + (i===current?' active':'');
+      wrap.appendChild(d);
+    }
+  }
+  function goPage(n){
+    if(n<0||n>TOTAL) return;
+    document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+    document.querySelector(`.page[data-page="${n}"]`).classList.add('active');
+    current = n;
+    document.getElementById('chNow').textContent = n===0 ? '—' : romans[n];
+    document.getElementById('prevBtn').disabled = n===0;
+    document.getElementById('nextBtn').textContent = n===TOTAL ? 'Reiniciar ↺' : 'Próxima →';
+    document.getElementById('progFill').style.width = (n/TOTAL*100)+'%';
+    buildDots();
+    window.scrollTo({top:0, behavior:'smooth'});
+  }
+  function nextPage(){ current===TOTAL ? goPage(0) : goPage(current+1); }
+  function prevPage(){ goPage(current-1); }
+
+  function toggleCheck(el){ el.classList.toggle('done'); }
+
+  function updateFinal(){
+    const items = document.querySelectorAll('.checklist[data-group="final"] .check-item');
+    const done = document.querySelectorAll('.checklist[data-group="final"] .check-item.done').length;
+    document.getElementById('finalFill').style.width = (done/items.length*100)+'%';
+    document.getElementById('finalLabel').textContent = `${done} de ${items.length} concluídos`;
+  }
+
+  // ---------- QUIZ ----------
+  const quizData = [
+    {q:"Você costuma ouvir mais do que fala em uma conversa nova?", opts:["Sim","Às vezes","Não"]},
+    {q:"Você prefere perguntas profundas a papo superficial?", opts:["Sim","Depende do momento","Prefiro leveza"]},
+    {q:"Diante de um desentendimento, você busca conversar logo?", opts:["Sim, direto","Espero esfriar um pouco","Evito o assunto"]},
+    {q:"Você se sente confortável tomando a iniciativa?", opts:["Sim","Às vezes","Prefiro esperar"]},
+  ];
+  let quizAnswers = new Array(quizData.length).fill(null);
+
+  function renderQuiz(){
+    const area = document.getElementById('quizArea');
+    area.innerHTML = '';
+    quizData.forEach((item,qi)=>{
+      const box = document.createElement('div');
+      box.className = 'quiz-q';
+      const opts = item.opts.map((o,oi)=>`<div class="qopt" data-q="${qi}" data-o="${oi}">${o}</div>`).join('');
+      box.innerHTML = `<p class="qtext">${item.q}</p><div class="qopts">${opts}</div>`;
+      area.appendChild(box);
+    });
+  }
+  function selectOpt(qi,oi){
+    quizAnswers[qi] = oi;
+    document.querySelectorAll(`.qopt[data-q="${qi}"]`).forEach(o=>o.classList.remove('selected'));
+    document.querySelector(`.qopt[data-q="${qi}"][data-o="${oi}"]`).classList.add('selected');
+    if(quizAnswers.every(a=>a!==null)) showQuizResult();
+  }
+  function showQuizResult(){
+    const avg = quizAnswers.reduce((a,b)=>a+b,0)/quizAnswers.length;
+    let profile, desc;
+    if(avg < 0.8){
+      profile = "A Ouvinte Estratégica";
+      desc = "Você constrói conexão através da escuta e da profundidade. Sua presença tranquila transmite segurança e convida o outro a se abrir.";
+    } else if(avg < 1.6){
+      profile = "A Comunicadora Equilibrada";
+      desc = "Você equilibra escuta e iniciativa com naturalidade — sabe quando falar e quando dar espaço, tornando as conversas fluidas.";
+    } else {
+      profile = "A Espontânea Confiante";
+      desc = "Você traz leveza e energia para qualquer conversa. Sua espontaneidade quebra o gelo, e sua confiança é magnética.";
+    }
+    document.getElementById('quizProfile').textContent = profile;
+    document.getElementById('quizDesc').textContent = desc;
+    document.getElementById('quizResult').classList.add('show');
+  }
+  function resetQuiz(){
+    quizAnswers = new Array(quizData.length).fill(null);
+    document.getElementById('quizResult').classList.remove('show');
+    renderQuiz();
+  }
+
+  // ---------- ambient particles ----------
+  function buildParticles(){
+    const layer = document.getElementById('fxLayer');
+    const count = window.innerWidth < 620 ? 14 : 24;
+    for(let i=0;i<count;i++){
+      const p = document.createElement('div');
+      p.className = 'particle';
+      const size = (Math.random()*3+1.5).toFixed(1);
+      const left = (Math.random()*100).toFixed(1);
+      const duration = (Math.random()*14+14).toFixed(1);
+      const delay = (Math.random()*20).toFixed(1);
+      const drift = (Math.random()*60-30).toFixed(0)+'px';
+      p.style.width = size+'px';
+      p.style.height = size+'px';
+      p.style.left = left+'%';
+      p.style.setProperty('--drift', drift);
+      p.style.animationDuration = duration+'s';
+      p.style.animationDelay = delay+'s';
+      layer.appendChild(p);
+    }
+  }
+
+  // ---------- event wiring (no inline handlers) ----------
+  document.addEventListener('click', function(e){
+    const checkItem = e.target.closest('.check-item');
+    if(checkItem){
+      toggleCheck(checkItem);
+      if(checkItem.closest('[data-group="final"]')) updateFinal();
+      return;
+    }
+    const qopt = e.target.closest('.qopt');
+    if(qopt){ selectOpt(parseInt(qopt.dataset.q), parseInt(qopt.dataset.o)); return; }
+  });
+  document.getElementById('startBtn').addEventListener('click', ()=>goPage(1));
+  document.getElementById('conclusionIndexBtn').addEventListener('click', ()=>goPage(0));
+  document.getElementById('prevBtn').addEventListener('click', prevPage);
+  document.getElementById('nextBtn').addEventListener('click', nextPage);
+  document.getElementById('indexBtn').addEventListener('click', ()=>goPage(0));
+  document.getElementById('retryQuizBtn').addEventListener('click', resetQuiz);
+
+  // init
+  buildTOC();
+  buildDots();
+  renderQuiz();
+  buildParticles();
+  goPage(0);
+</script>
+</body>
+</html>
